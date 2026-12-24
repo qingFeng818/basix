@@ -1,18 +1,10 @@
 import { provide, inject, ref, computed, readonly } from 'vue'
 import { get, set, cloneDeep, isNil } from 'lodash-es'
 
-/**
- * provide/inject key
- */
+
 const SHARED_CONTEXT_KEY = Symbol('shareContextKey')
 
-/**
- * 获取共享上下文数据的只读状态
- * @param {*} val 
- * @returns 
- */
 const getReadOnlyData = (val) => {
-  // readonly 仅支持对象类型数据，如果不是则直接返回val参数值
   if (val !== null && typeof val === 'object') {
     return readonly(val)
   }

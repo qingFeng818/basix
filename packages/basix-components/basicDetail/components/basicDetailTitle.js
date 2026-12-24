@@ -1,46 +1,32 @@
 import { h } from 'vue'
-import { getClass, getStyle } from '@/components/basicPage/utils'
-import {ElButton, ElIcon} from 'element-plus'
-import { ArrowLeft } from '@element-plus/icons-vue'
-import { useRouter } from 'vue-router'
 // v2 JIT 不支持 bg-[url(...)] 任意值，背景图走 import + inline style
+import { getClass, getStyle } from '@/components/basicPage/utils'
 import headerBg from '@/assets/img/details/leaseApplyDetailTitle.png'
+import useBuildChildren from '@/components/basicDetail/hooks/useBuildChildren.js'
+
+// component
+import BasicDetailBackBtn from '@/components/basicDetail/unitComponent/basicDetailBackBtn.js'
+
 export default {
-  name: 'DetailTitleContainer',
+  name: 'BasicDetailTitle',
   props: {
     title: String,
     class: [String, Object, Array],
     backText:String,
-    style:Object
+    style:Object,
+    pageDescription:Object
   },
   setup(props, {slots}) {
-    const router = useRouter()
-    const buildBackIcon = () => {
-      return h(ElIcon, {
-        class: 'mr-0 text-[14px] text-[#fff]'
-      }, h(ArrowLeft))
-    }
-    const buildBackText = () => {
-      return h('span', {
-        class: 'text-[14px] text-[#fff] '
-      }, $tl(props.backText || '返回'))  
-    }
-    const buildBackBtn = () => {
-      return h(ElButton, {
-        type: 'primary',
-        onClick: () => {
-          router.back()
-        },
-        class: getClass(props.class, 'h-32 w-80')
-      }, [
-        buildBackIcon(),
-        buildBackText()
-      ])
-    }
+    const { buildChildren } = useBuildChildren({ slots })
+    const buildBackBtn = () => h(BasicDetailBackBtn, {
+      backText:props.backText || $tl('返回')
+    })
     const buildTitle = () => {
       return h('span', {
         class: 'text-[20px] text-[#121212] font-medium'
-      }, $tl(props.title || '详情'))
+      }, {
+        default: () => $tl(props.title || '详情')
+      })
     }
     const buildLeft = () => {
       return h('div', {
@@ -50,9 +36,7 @@ export default {
     const buildRight = () => {
       return h('span', {
         class: 'flex items-center gap-x-12' 
-      }, {
-        default: () => slots.right?.()
-      })
+      }, props.pageDescription ? buildChildren(props.pageDescription) : slots.right?.())
     }
 
     const buildHeaderContainer = () => {

@@ -1,23 +1,24 @@
-import {h} from 'vue'
-import { getClass, getStyle } from '@/components/basicPage/utils'
-import { isEmpty } from '@/utils/pageUtils'
+import {h, watch} from 'vue'
+import { getClass, getStyle } from '../../basicPage/utils/index'
+import { isEmpty } from 'basix-utils'
 import {ElIcon, ElTooltip} from 'element-plus'
 import {InfoFilled} from '@element-plus/icons-vue'
-import tagIcon from '@/components/tagIcon/index.vue'
+import tagIcon from '../unitComponent/basicTag'
 import { statusMap as tagStatusMap } from '@/constants/pageMap'
+
+export const basicDescriptionProps = {
+  fields: Array,
+  detailData: Object,
+  mainKey: {  
+    type:String,
+    default:'prop'
+  }
+}
 
 export default {
   name: 'BasicDescription',
-  props:{
-    fields:Array,
-    detailData:Object,
-    mainKey:{
-      type:String,
-      default:'prop'
-    }
-  },
+  props: basicDescriptionProps,
   setup(props, { slots, attrs }) {
-    console.log(props.detailData, 'detailData')
     const buildTip = (item) => {
       if (!item.tip) return null
       return h(ElTooltip, {
@@ -27,7 +28,7 @@ export default {
       }, h('span', {
         class: getClass('description-tooltip-icon', item.tooltipIconClass),
         style: getStyle({}, item.tooltipIconStyle)
-      }, h(ElIcon, {}, InfoFilled)))
+      }, [h(ElIcon, null, () => h(InfoFilled))]))
     }
 
     const buildLabel = (item) => {
@@ -40,16 +41,16 @@ export default {
     const getValue = (item, key, detailData) => {
       if (item.formatter) return item.formatter(detailData, item)
       if (item.tagType) {
-        const props = item.tagProps || {}
-        // TODO: 需要重写tagIcon组件
+        const tagProps = item.tagProps || {}
         if (!tagStatusMap[item.tagType]) return detailData[key] || '-'
-        return h(tagIcon, {
-          auto: props.auto || false,
+        const tag = {
+          auto: tagProps.auto || false,
           type: item.tagType,
           label: detailData[item[props.mainKey]] || '-',
-          class: getClass(props.class, 'module-tag text-[12px] text-[#fff]'),
-          style: getStyle({}, props.style)
-        })
+          class: getClass(tagProps.class, 'module-tag text-[12px]'),
+          style: getStyle({}, tagProps.style)
+        }
+        return h(tagIcon, tag)
       }
       return detailData[item[props.mainKey]] || '-'
     }

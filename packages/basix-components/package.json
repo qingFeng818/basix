@@ -1,0 +1,18 @@
+{
+  "name": "basix-components",
+  "version": "1.0.0",
+  "description": "基础渲染组件容器",
+  "main": "index.js",
+  "scripts": {
+    "build": "build"
+  },
+  "keywords": [
+    "basix-components",
+    "基础配置组件沉淀"
+  ],
+  "author": "杜运涛",
+  "license": "ISC",
+  "dependencies": {
+    "tailwindcss": "^4.3.5"
+  }
+}
