@@ -1,0 +1,30 @@
+{
+  "name": "basix-utils",
+  "version": "1.0.0",
+  "description": "basix uiils",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build-lib": "rimraf lib && encode-bundle index.js --format iife,cjs,esm --minify --outDir lib"
+  },
+  "keywords": [ "basix-utils"],
+  "files": ["lib/**/*"],
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.esm.js",
+  "browser": "./lib/index.esm.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/index.mjs",  
+      "require": "./lib/index.cjs",
+      "default": "./lib/index.mjs"
+    }
+  },
+  "author": "杜运涛",
+  "license": "ISC",
+  "devDependencies": {
+    "encode-bundle": "^1.4.1",
+    "rimraf": "^6.1.6",
+    "vite": "^8.4.6"
+  }
+}
